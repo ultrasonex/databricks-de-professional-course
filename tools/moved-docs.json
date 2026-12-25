@@ -1,0 +1,16 @@
+{
+ "delta/data-skipping": "tables/data-skipping",
+ "delta/clustering": "tables/clustering",
+ "delta/deletion-vectors": "tables/features/deletion-vectors",
+ "delta/delta-change-data-feed": "tables/features/change-data-feed",
+ "data-governance/unity-catalog/manage-privileges/privileges": "data-governance/unity-catalog/access-control/privileges-reference",
+ "jobs/for-each": "jobs/tasks/for-each",
+ "jobs/if-else": "jobs/tasks/if-else",
+ "ldp/pipeline-mode": "ldp/concepts/pipeline-mode",
+ "optimizations/incremental-refresh": "ldp/incremental-refresh",
+ "security/privacy/gdpr-delta": "ldp/gdpr",
+ "repos/ci-cd-techniques-with-repos": "repos/ci-cd",
+ "structured-streaming/kafka": "connect/streaming/kafka",
+ "structured-streaming/kinesis": "connect/streaming/kinesis",
+ "structured-streaming/real-time": "structured-streaming/real-time/concepts"
+}

@@ -1,0 +1,162 @@
+{
+ "k-s1-3": {
+  "why": "Said skipChangeCommits is not a valid option. It is valid, but skips update and delete commits.",
+  "e": "`readChangeFeed = true` (with change data feed enabled on the table) returns the row-level inserts, updates and deletes. `ignoreChanges` re-emits whole rewritten files, so unchanged rows can come through again. `readChangeData` is not the option name. `skipChangeCommits` is a real option, but it ignores commits that update or delete rows, so the updates would be missed."
+ },
+ "k-s1-4": {
+  "why": "Overstated: inner joins run without watermarks, but state is then unbounded.",
+  "e": "Watermarks on both streams plus a time-range condition tell Spark when old rows can be dropped from state. An inner join will run without them, but its state grows forever; outer joins require them. Checkpoints belong to the query, schemas do not need to match, and both sides stay streaming."
+ },
+ "k-s1-6": {
+  "why": "Scala-only older API; transformWithState is the current approach.",
+  "drop": 1
+ },
+ "k-s1-14": {
+  "why": "Nutter is not in the October 2026 guide.",
+  "drop": 1
+ },
+ "k-s1-17": {
+  "why": "Said materialized views fully recompute; they refresh incrementally when possible.",
+  "e": "A materialized view always matches its query over the current source data, so aggregates stay correct when earlier rows change. On serverless it refreshes incrementally when the query allows. A streaming table processes each input row once, which suits append-only ingestion better than totals that must be corrected."
+ },
+ "k-s1-19": {
+  "why": "The LIVE prefix is legacy syntax and no longer needed.",
+  "drop": 1
+ },
+ "k-s3-2": {
+  "why": "Asks which command restores data, but accepts read-only time travel.",
+  "drop": 1
+ },
+ "k-s5-1": {
+  "why": "Named the wrong read option.",
+  "e": "`delta.enableChangeDataFeed = true` turns on the change data feed. Read it with the `table_changes()` SQL function or with `.option(\"readChangeFeed\", \"true\")`. Only changes made after it is enabled are recorded."
+ },
+ "k-s5-3": {
+  "why": "Implied liquid clustering never needs OPTIMIZE.",
+  "e": "Liquid clustering handles both filter columns and clusters incrementally. `OPTIMIZE` still does the clustering work, but predictive optimization runs it for Unity Catalog managed tables, so nobody schedules it. ZORDER has to be repeated by hand, and partitioning on a high-cardinality ID creates tiny files."
+ },
+ "k-s5-4": {
+  "why": "Asks about partition pruning only, but the key accepts every filter type.",
+  "drop": 1
+ },
+ "k-s6-7": {
+  "why": "Left out deletion vectors.",
+  "e": "Delete the customer's rows in every layer, then run `VACUUM` once the retention period has passed so the old files are physically removed. If the tables use deletion vectors, run `REORG TABLE ... APPLY (PURGE)` before `VACUUM`, because `DELETE` only marks the rows."
+ },
+ "k-m1-12": {
+  "why": "Several options are equally plausible.",
+  "drop": 1
+ },
+ "k-m1-14": {
+  "why": "Option name is not accurate.",
+  "drop": 1
+ },
+ "k-m1-18": {
+  "why": "Depends on transaction features that have been changing.",
+  "drop": 1
+ },
+ "k-m1-22": {
+  "why": "Recommends %run where the guide expects packaged code.",
+  "drop": 1
+ },
+ "k-m1-24": {
+  "why": "The error described does not match the explanation.",
+  "drop": 1
+ },
+ "k-m1-30": {
+  "why": "The keyed command omits the required warehouse_id.",
+  "drop": 1
+ },
+ "k-m1-36": {
+  "why": "Default file retention is 7 days, so 30 days of time travel is not guaranteed.",
+  "drop": 1
+ },
+ "k-m1-39": {
+  "why": "Ambiguous.",
+  "drop": 1
+ },
+ "k-m1-56": {
+  "why": "Nutter is not in the October 2026 guide.",
+  "drop": 1
+ },
+ "k-m1-57": {
+  "why": "--force does not adopt existing resources; binding does.",
+  "drop": 1
+ },
+ "k-m1-60": {
+  "why": "Named a metric that does not exist.",
+  "e": "Expectation results are in the pipeline event log, in `flow_progress` events: `dropped_records` under `data_quality`, plus passed and failed counts for each expectation. Delta history shows operations, not expectation results."
+ },
+ "k-m2-2": {
+  "why": "Misstates the default schema evolution behavior.",
+  "drop": 1
+ },
+ "k-m2-3": {
+  "why": "Claims one MERGE cannot do SCD 2; a staged union can.",
+  "drop": 1
+ },
+ "k-m2-7": {
+  "why": "Predictive optimization runs OPTIMIZE, VACUUM and ANALYZE, not ZORDER.",
+  "drop": 1
+ },
+ "k-m2-11": {
+  "why": "Older state API.",
+  "drop": 1
+ },
+ "k-m2-13": {
+  "why": "Update mode also works.",
+  "drop": 1
+ },
+ "k-m2-29": {
+  "why": "Databricks schedules use Quartz cron with a seconds field.",
+  "drop": 1
+ },
+ "k-m2-32": {
+  "why": "Same SCD 2 claim as mock 2 question 3.",
+  "drop": 1
+ },
+ "k-m2-36": {
+  "why": "Conflicts with current layout guidance.",
+  "drop": 1
+ },
+ "k-m2-43": {
+  "why": "Audit action names could not be confirmed.",
+  "drop": 1
+ },
+ "k-m2-45": {
+  "why": "The attack described is not valid COPY INTO usage.",
+  "drop": 1
+ },
+ "k-m2-49": {
+  "why": "Ganglia has been replaced.",
+  "drop": 1
+ },
+ "k-m2-55": {
+  "why": "Field path is not accurate.",
+  "drop": 1
+ },
+ "p-156": {
+  "why": "Migration advice was outdated. Runtime 18.1 converts partitioned tables in place.",
+  "e": "Liquid clustering isn't compatible with partitioning or Z-order on the same table, so a plain `CLUSTER BY` is refused. On Databricks Runtime 18.1 and above you can convert in place with `ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY (...)`. On older runtimes, create a new clustered table and copy the data. Use the old partition columns as keys."
+ },
+ "p-158": {
+  "why": "Added the in-place conversion available from Runtime 18.1.",
+  "e": "Partitioning a small table by a column with many values produces tiny files. A clustered, unpartitioned table keeps files balanced and still skips by store. On Databricks Runtime 18.1 and above, `REPLACE PARTITIONED BY WITH CLUSTER BY` does this in place."
+ },
+ "p-230": {
+  "why": "Current guidance is liquid clustering for 1 TB to 100 TB. Partitioning is considered from 100 TB, after testing.",
+  "e": "Clustering serves the device and time filters. The documentation recommends liquid clustering instead of partitioning between 1 TB and 100 TB. From about 100 TB, date partitions might help, but only after you test liquid clustering first."
+ },
+ "p-167": {
+  "why": "Automatic change data feed now exists on Runtime 19 and above.",
+  "e": "The change data feed gives inserts, updates and deletes per row, so gold reads only the changes. A plain stream of a Delta table expects appends and breaks on updates. On Databricks Runtime 19 and above, tables with row tracking support an automatic change data feed with no table property to set."
+ },
+ "p-168": {
+  "why": "The answer applies to the table property (now called legacy change data feed).",
+  "e": "With the `delta.enableChangeDataFeed` table property, change records are written only for operations after you enable it. Earlier versions have no change data to read. The documentation now calls this the legacy change data feed. The automatic one, on Runtime 19 and above, computes changes at read time from row tracking."
+ },
+ "e-P170": {
+  "why": "Added the automatic change data feed.",
+  "e": "`delta.enableChangeDataFeed = true` is a table property, set at CREATE TABLE or with `ALTER TABLE ... SET TBLPROPERTIES`. Changes are recorded only from that point on. The documentation now calls this the legacy change data feed: on Databricks Runtime 19 and above, tables with row tracking support an automatic one without this property.\n`delta.enableChangeLog`: not a Delta property.\n`ENABLE CHANGE DATA FEED`: not valid SQL syntax.\n`spark.databricks.delta.cdf.enabled`: not a real setting."
+ }
+}

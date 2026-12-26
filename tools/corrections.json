@@ -158,5 +158,41 @@
  "e-P170": {
   "why": "Added the automatic change data feed.",
   "e": "`delta.enableChangeDataFeed = true` is a table property, set at CREATE TABLE or with `ALTER TABLE ... SET TBLPROPERTIES`. Changes are recorded only from that point on. The documentation now calls this the legacy change data feed: on Databricks Runtime 19 and above, tables with row tracking support an automatic one without this property.\n`delta.enableChangeLog`: not a Delta property.\n`ENABLE CHANGE DATA FEED`: not valid SQL syntax.\n`spark.databricks.delta.cdf.enabled`: not a real setting."
+ },
+ "k-s1-12": {
+  "why": "Said 2.1 is the current Jobs API version. It is 2.2.",
+  "d": "https://docs.databricks.com/aws/en/reference/jobs-api-2-2-updates",
+  "e": "`jobs/run-now` starts a run of an existing job, with optional parameter overrides. The other endpoints don't exist. The current version of the Jobs API is 2.2, so new code should call `/api/2.2/jobs/run-now`. Version 2.1 works the same way for this call."
+ },
+ "k-m1-28": {
+  "why": "Added the current API version and job parameters.",
+  "d": "https://docs.databricks.com/aws/en/reference/jobs-api-2-2-updates",
+  "e": "`run-now` starts an existing job with parameter overrides, here through `notebook_params`. Option A creates a job definition but doesn't run it. Option B updates a definition. Option C submits a one-time run and needs the full task specification. The current API version is 2.2, and for jobs that define job parameters you pass `job_parameters` instead."
+ },
+ "k-s1-7": {
+  "why": "Late events are not guaranteed to be dropped.",
+  "d": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "e": "The watermark sets how late an event may be and still be guaranteed to count. This event is well past it, so its window is closed and the event is normally dropped, with no error and no separate output. The guarantee goes one way only: events within the threshold are always processed, while events beyond it might still be processed."
+ },
+ "k-m1-8": {
+  "why": "Late events are not guaranteed to be dropped.",
+  "d": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
+  "e": "Dropping events beyond the threshold is how a watermark keeps state small. With a 10-minute watermark, events 15 minutes late can be dropped by design, though this isn't guaranteed for every one. If the business needs them, a longer watermark (option A) is the trade-off: more state and later results. Options C and D don't deal with late data."
+ },
+ "k-s1-9": {
+  "why": "RocksDB is now the default from Runtime 17.3 LTS.",
+  "d": "https://docs.databricks.com/aws/en/structured-streaming/rocksdb-state-store",
+  "e": "The RocksDB state store keeps state in native memory and on local disk instead of the JVM heap, so it can hold far more state. It is the default from Databricks Runtime 17.3 LTS. On older runtimes, set `spark.sql.streaming.stateStore.providerClass` to `com.databricks.sql.streaming.state.RocksDBStateStoreProvider` before starting the query. The other options are not available state stores or still use the heap."
+ },
+ "k-m2-30": {
+  "why": "Global init scripts do not run on every cluster: only dedicated and no-isolation shared access modes.",
+  "d": "https://docs.databricks.com/aws/en/init-scripts/",
+  "o": [
+   "Global init scripts and cluster-scoped init scripts run in parallel during cluster startup, with no guaranteed ordering between them",
+   "Global init scripts run first, on every cluster with dedicated or no-isolation shared access mode, followed by cluster-scoped init scripts, so the agent can be installed globally and team-specific libraries added per cluster",
+   "Cluster-scoped init scripts run before global init scripts, so team-specific configurations take precedence over workspace-wide settings",
+   "Global init scripts can only be configured by metastore admins through Unity Catalog, not through workspace admin settings"
+  ],
+  "e": "Global init scripts run before cluster-scoped ones. They run only on clusters with dedicated or no-isolation shared access mode, not on standard access mode, SQL warehouses or serverless compute. Databricks recommends cluster-scoped scripts managed through compute policies instead. Option A is wrong because the order is fixed, C reverses it, and D is wrong because workspace admins manage global scripts."
  }
 }

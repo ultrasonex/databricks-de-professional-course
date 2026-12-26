@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "pages": {
   "https://docs.databricks.com/aws/en/admin/account-settings/budgets": {
    "(intro)": "0c9df36fe92f",
@@ -955,6 +955,14 @@
    "Stream from other sources": "e6eab4c3d100",
    "Connector components": "27670e0bceac"
   },
+  "https://docs.databricks.com/aws/en/init-scripts/": {
+   "(intro)": "88eb2fd5fb10",
+   "What are init scripts?": "82861887dc21",
+   "Recommendations for init scripts": "c053ef68923b",
+   "What types of init scripts does Databricks support?": "4ec10b5b28c0",
+   "Where can init scripts be installed?": "5b5053c3cba5",
+   "Migrate init scripts from DBFS": "1eb357fbe1d5"
+  },
   "https://docs.databricks.com/aws/en/jobs/automate": {
    "(intro)": "ab150ecb2d14",
    "Automate job creation and management": "4a8e36bf6ac4",
@@ -1637,6 +1645,15 @@
    "Save to Delta table": "d84dacb06707",
    "Additional resources": "aca26f70d531"
   },
+  "https://docs.databricks.com/aws/en/reference/jobs-api-2-2-updates": {
+   "(intro)": "6c5879783820",
+   "Updating from Jobs API 2.1 to 2.2": "84b3188af63f",
+   "Jobs are queued by default": "9d56ab914d2b",
+   "Support for paging long task and task run lists": "c0d18302b1d4",
+   "Changes to the List jobs and List job runs requests": "fc3885b2ee79",
+   "Get a single job": "94f067b0e97b",
+   "Get a single run": "18ce0416d04c"
+  },
   "https://docs.databricks.com/aws/en/repos/ci-cd": {
    "(intro)": "5cefb23920d8",
    "CI/CD with Databricks Git folders": "9dde4ed88198",
@@ -2030,6 +2047,13 @@
    "When to use real-time mode": "5544de75f44c",
    "Feature support and limitations": "fbd897877f22",
    "Additional resources": "8e00db461a92"
+  },
+  "https://docs.databricks.com/aws/en/structured-streaming/rocksdb-state-store": {
+   "(intro)": "46176725f717",
+   "Configure RocksDB state store on Databricks": "d9dddf38f17a",
+   "Enable changelog checkpointing": "e8c2734437be",
+   "RocksDB state store metrics": "802f89f8a23a",
+   "Cap RocksDB memory usage": "8e4292de209c"
   },
   "https://docs.databricks.com/aws/en/structured-streaming/state-repartitioning": {
    "(intro)": "89004cf18381",

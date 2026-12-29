@@ -1,5 +1,5 @@
 // Newest first. checked = date of the last comparison with the Databricks documentation.
-window.UPDATES = { checked: "2026-12-26", log: [
+window.UPDATES = { checked: "2026-12-29", log: [
   { date: "2026-12-26", items: [
     "No documentation pages changed. In-depth review of section 1 (Developing code): 6 question explanations corrected.",
     "Jobs API: the current version is 2.2, not 2.1. Two questions updated.",

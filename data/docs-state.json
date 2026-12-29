@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-29",
  "pages": {
   "https://docs.databricks.com/aws/en/admin/account-settings/budgets": {
    "(intro)": "0c9df36fe92f",
@@ -149,13 +149,13 @@
   },
   "https://docs.databricks.com/aws/en/compute/configure": {
    "(intro)": "f4c3742b3604",
-   "Compute configuration reference": "e59ca4ec487e",
+   "Compute configuration reference": "2e2bd1b63cf8",
    "Create a new all-purpose compute resource": "3bbac8218856",
    "Compute policy": "de3c87c50972",
    "Performance settings": "d0f6c90cd5e9",
    "Databricks Runtime versions": "374bcd74471b",
    "Use Photon acceleration": "fc5594bcd1e7",
-   "Worker node type": "a90afe7b8d94",
+   "Worker node type": "5e04c2e66ae6",
    "Flexible node types": "65c6c7c4882b",
    "Worker node IP addresses": "afa25174f0e1",
    "GPU instance types": "9ea9e021d71a",
@@ -1198,7 +1198,7 @@
   "https://docs.databricks.com/aws/en/ldp/expectation-patterns": {
    "(intro)": "0ab272b0b202",
    "Expectation recommendations and advanced patterns": "11841f410af1",
-   "Portable and reusable expectations": "7b9ee75a583b",
+   "Portable and reusable expectations": "8aee8abfab22",
    "Validation tables and pipeline control flow": "1b2fa220a66e",
    "Row count validation": "2ab5b87b92f5",
    "Missing record detection": "7a767c42cd5d",
@@ -2062,7 +2062,7 @@
    "Change the number of partitions": "187954806354",
    "Monitor repartition state": "25f75503a7be",
    "Structured Streaming example": "9035b2012dee",
-   "Lakeflow pipelines example": "d888c1b774ab"
+   "Lakeflow pipelines example": "7af6a0dae607"
   },
   "https://docs.databricks.com/aws/en/structured-streaming/watermarks": {
    "(intro)": "9b9555b5d9fb",

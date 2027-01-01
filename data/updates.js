@@ -1,5 +1,12 @@
 // Newest first. checked = date of the last comparison with the Databricks documentation.
-window.UPDATES = { checked: "2026-12-29", log: [
+window.UPDATES = { checked: "2027-01-01", log: [
+  { date: "2027-01-01", items: [
+    "Four documentation pages changed (Kafka, Kinesis, ai_query, GROUP BY). None of the changes made a lesson or question wrong.",
+    "In-depth review of section 2 (Data ingestion): 2 lessons and 5 questions updated.",
+    "Iceberg: pipelines can now create managed Iceberg tables (Beta), but not with AUTO CDC. Lesson and 2 questions updated.",
+    "Lakeflow Connect for SQL Server: SCD type 2 now works with change tracking, but changes between reads are not kept. Lesson and 1 question updated.",
+    "Auto Loader: file events are recommended over classic file notification mode. Sharing: tables with ABAC policies can be shared if the share owner is exempt. Two questions updated."
+  ] },
   { date: "2026-12-26", items: [
     "No documentation pages changed. In-depth review of section 1 (Developing code): 6 question explanations corrected.",
     "Jobs API: the current version is 2.2, not 2.1. Two questions updated.",

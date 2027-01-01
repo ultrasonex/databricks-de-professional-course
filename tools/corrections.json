@@ -194,5 +194,37 @@
    "Global init scripts can only be configured by metastore admins through Unity Catalog, not through workspace admin settings"
   ],
   "e": "Global init scripts run before cluster-scoped ones. They run only on clusters with dedicated or no-isolation shared access mode, not on standard access mode, SQL warehouses or serverless compute. Databricks recommends cluster-scoped scripts managed through compute policies instead. Option A is wrong because the order is fixed, C reverses it, and D is wrong because workspace admins manage global scripts."
+ },
+ "e-P056": {
+  "why": "Pipelines can now create managed Iceberg streaming tables (Beta) that external clients read and write, so option B had become true. Scenario narrowed to existing Delta tables.",
+  "q": "Several streaming tables in a Lakeflow pipeline already exist in Delta format. External Iceberg v3 clients must now read them, without recreating the tables or keeping a second copy. What should the team do?",
+  "o": [
+   "Set the Iceberg v3 table properties, such as `delta.universalFormat.enabledFormats = 'iceberg'`, and enable external metadata",
+   "Add `USING ICEBERG` to the existing definitions so that the next update converts the Delta tables in place",
+   "Enable change data feed on each table so that Iceberg clients can read the feed as snapshots",
+   "Turn on compatibility mode, which lets Iceberg clients read the original files directly"
+  ],
+  "e": "Existing Delta streaming tables can publish Iceberg metadata for the same files. Set column mapping, row tracking, `delta.enableIcebergCompatV3` and `delta.universalFormat.enabledFormats = 'iceberg'`, plus `pipelines.externalMetadata.enabled`. External clients can read these tables but not write to them.\n`USING ICEBERG`: this creates a managed Iceberg table (Beta), which external clients can read and write, but the format can't be changed after a table is created.\n`change data feed`: it records row changes; it does not expose Iceberg metadata.\n`compatibility mode`: it makes a full copy of the dataset."
+ },
+ "k-s2-3": {
+  "why": "Said streaming tables accept only USING DELTA. USING ICEBERG now exists (Beta), but not with AUTO CDC.",
+  "d": "https://docs.databricks.com/aws/en/ldp/managed-iceberg",
+  "e": "The Iceberg v3 properties publish Iceberg metadata for the same data files, so the external client reads the table without a copy.\n\nB is wrong here because managed Iceberg tables in pipelines (Beta) do not support AUTO CDC flows. For a table without AUTO CDC it would be a valid choice. C is wrong because the documented setup for streaming tables uses IcebergCompatV3. D is wrong because compatibility mode creates a full copy."
+ },
+ "k-s2-7": {
+  "why": "Said change tracking does not support SCD type 2. It now does, but it misses changes between reads.",
+  "d": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server-pipeline",
+  "q": "An operational SQL Server database must be continuously replicated into Unity Catalog, including updates and deletes, with minimal custom code. For a customer dimension table, every change must be kept in the history, even when a row changes several times between two reads. Which approach meets the requirement?",
+  "e": "With CDC on the source table, the connector receives every operation, and `SCD_TYPE_2` keeps each version as its own row.\n\nD also keeps history, because `SCD_TYPE_2` works with change tracking too, but changes that happen between two reads are not kept, so the history can have gaps. If both methods are enabled on a table, the connector uses change tracking. A overwrites the table and keeps no history. B queries the source live without replicating changes."
+ },
+ "k-s2-10": {
+  "why": "Said no filtered table can be shared. Tables with ABAC policies can be, if the share owner is exempt.",
+  "d": "https://docs.databricks.com/aws/en/opensharing/create-share",
+  "e": "Recipient properties referenced with `CURRENT_RECIPIENT()` in the partition clause let one share give each recipient different partitions.\n\nA has invalid `WITH PARTITION` syntax and still needs separate entries per partner. B controls history, not which rows are visible. C fails because tables with table-level row filters or column masks cannot be shared. Tables with ABAC policies can be shared if the share owner is exempt, but the policy then does not limit what the recipient sees."
+ },
+ "k-m2-1": {
+  "why": "Did not mention file events, which Databricks now recommends over classic file notification mode.",
+  "d": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-notification-mode",
+  "e": "File notification mode learns about new files from cloud events instead of listing the whole directory, so it stays fast with millions of files. `cloudFiles.useNotifications` is the classic form, with a queue for each stream. Databricks now recommends file events instead: enable them on the external location and set `cloudFiles.useManagedFileEvents = true`. If an exam question offers both, choose file events.\n\nA changes batch size, not discovery time. B still relies on listing. D affects schema storage only."
  }
 }

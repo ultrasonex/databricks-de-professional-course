@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29",
+ "checked": "2027-01-01",
  "pages": {
   "https://docs.databricks.com/aws/en/admin/account-settings/budgets": {
    "(intro)": "0c9df36fe92f",
@@ -223,8 +223,10 @@
   },
   "https://docs.databricks.com/aws/en/connect/streaming/kafka": {
    "(intro)": "70cb44cae39a",
-   "Connect to Apache Kafka": "d02d786adda1",
-   "Read data from Kafka": "290a615e3200",
+   "Connect to Apache Kafka": "b53480c230fe",
+   "Read data from Kafka": "eb0e503d0e24",
+   "Read data into a pipeline": "16d5dba3848c",
+   "Read data with Structured Streaming": "efdc9e865a5f",
    "Configure Kafka Structured Streaming reader": "60669978d1f6",
    "Schema for Kafka rows": "2d558e1eb6ab",
    "Write data to Kafka": "f605c05cd3ef",
@@ -236,10 +238,11 @@
   },
   "https://docs.databricks.com/aws/en/connect/streaming/kinesis": {
    "(intro)": "972e0ebb8f12",
-   "Connect to Amazon Kinesis": "33d8d8a4e711",
+   "Connect to Amazon Kinesis": "c3da5ef9293a",
    "Authentication": "73388089c5c3",
    "Schema": "f7c2b54fffe5",
-   "Quickstart": "252bf89d4756",
+   "Read from Kinesis in a pipeline": "46024081cb38",
+   "Run WordCount with Structured Streaming": "252bf89d4756",
    "Kinesis WordCount with Structured Streaming notebook": "de7800f975b2",
    "Configure Kinesis options": "8ee81dbdefba",
    "Add or remove stream sources": "e8728bcc68b6",
@@ -861,6 +864,35 @@
    "Considerations before enabling cloudFiles.cleanSource": "8a094f83ba16",
    "Notes about clean source": "c800484dcb3c"
   },
+  "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/file-notification-mode": {
+   "(intro)": "b72df265bccc",
+   "Configure Auto Loader streams in file notification mode": "22f720d000bf",
+   "File notification mode with and without file events enabled on external locations": "f3d1241934c3",
+   "Use file notification mode with file events": "6a159b337602",
+   "Requirements": "cb77342141c9",
+   "Configuration instructions": "8d247bc2642a",
+   "Unsupported Auto Loader settings": "5886b224df3f",
+   "Limitations on Auto Loader with file events": "a5024aa1415d",
+   "Manage file notification queues for each Auto Loader stream separately (classic)": "7a97b9253722",
+   "Cloud resources used in classic Auto Loader file notification mode": "065d9c3c29fb",
+   "Classic file notification events": "81529b7fc82b",
+   "Required permissions for configuring file notification for Azure Data Lake Storage and Azure Blob Storage": "f9de2e23928b",
+   "Required permissions for configuring file notification for Amazon S3": "d3d0d92229dc",
+   "Reduced permissions after initial setup": "3886de5df360",
+   "Securely ingest data in a different AWS account": "1a374f7bfb11",
+   "Required permissions for configuring file notification for GCS": "c1a208ec7dc1",
+   "Finding the GCS Service Account": "64523e50b75c",
+   "Creating a Custom Google Cloud IAM Role for File Notification Mode": "90ce207c469a",
+   "Manually configure or manage file notification resources": "07e91d4f21d2",
+   "Step 1: Create a ResourceManager in AWS, Azure, or Google Cloud": "0c8b06ceb15d",
+   "Step 2: Use the resource manager to set up, view, and tear down file notification services": "7e4bc0a2d69c",
+   "Clean up event notification resources created by Auto Loader": "0b41d9384aad",
+   "Troubleshoot common errors": "d8392c7e2457",
+   "Failed to create Event Grid subscription": "912db4d20e73",
+   "Authorization required to perform Event Grid subscription operations": "e1bd23e1eeda",
+   "Event Grid client bypasses proxy": "03839f0db201",
+   "Additional resources": "24fa3cead992"
+  },
   "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production": {
    "(intro)": "e4a349565691",
    "Configure Auto Loader for production workloads": "62b99f7d2924",
@@ -941,6 +973,18 @@
    "History columns for database connectors": "ab85c2b58af7",
    "Tell snapshot versions from change versions": "c9f9e4bfd46a",
    "Limitations": "3659eb798749"
+  },
+  "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server-pipeline": {
+   "(intro)": "c0aeb3e692bf",
+   "Ingest data from SQL Server": "acf39a06a862",
+   "Requirements": "5bf2f061b6d0",
+   "Create a gateway and an ingestion pipeline": "19e52b441e50",
+   "Verify successful data ingestion": "f3035a430ce4",
+   "Examples": "7f16a9e6f05a",
+   "Pipeline configuration": "f90be942f577",
+   "Common patterns": "4c51a9dd6a93",
+   "Next steps": "558a07fd08b1",
+   "Additional resources": "ef7fca0fc856"
   },
   "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/sql-server-source-setup": {
    "(intro)": "96ec3cb0b6af",
@@ -1326,6 +1370,21 @@
    "Write to a sink with an append flow": "924d2df0ab28",
    "Limitations": "fcabc73850ca",
    "Additional resources": "38f32f4497ab"
+  },
+  "https://docs.databricks.com/aws/en/ldp/managed-iceberg": {
+   "(intro)": "1b36012e8c95",
+   "Create managed Iceberg datasets": "27771745aaa6",
+   "Create a managed Iceberg table": "c88f193f25b8",
+   "Requirements": "fb9e2a5236fe",
+   "Declare the table": "20e8552b20dc",
+   "Choose an Iceberg format version": "6892f4bd7cac",
+   "Access the table from external clients": "e6601f811c29",
+   "Limitations": "75f475e5eeee",
+   "Create a managed Iceberg materialized view": "628e182b4e79",
+   "Requirements (2)": "a7e74193ac78",
+   "Declare the materialized view": "7f7a52f125c0",
+   "Limitations (2)": "4bb67753e374",
+   "Additional resources": "2e6b1e474b4a"
   },
   "https://docs.databricks.com/aws/en/ldp/monitor-event-logs": {
    "(intro)": "e6b2253999ff",
@@ -1807,7 +1866,7 @@
    "ai_query function": "b98cdfe18efc",
    "Requirements": "e1b44a5d6ba6",
    "Syntax": "7a892465875b",
-   "Arguments and returns": "576a2f4a1384",
+   "Arguments and returns": "8dd9e1cab7fa",
    "Example: Query a foundation model": "0eb8c4b09a42",
    "Multimodal inputs": "3320685e2b73",
    "Example: Query a traditional ML model": "cf9cc67d2a0d",
@@ -1872,7 +1931,7 @@
    "Parameters": "14c9230965a7",
    "Mixed/Nested Grouping Analytics": "37c6fe230000",
    "Common error conditions": "520d892b1e7c",
-   "Examples": "873eb86b10a9",
+   "Examples": "d2455429bc2c",
    "Related articles": "bc24da824726"
   },
   "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints": {
